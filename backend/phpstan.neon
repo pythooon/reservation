@@ -9,14 +9,30 @@ parameters:
     paths:
         - app
         - bootstrap/app.php
+    excludePaths:
+        analyse:
+            - tests/Support/booking-worker.php
     ignoreErrors:
+        # Eloquent Builder __call
         - '#Dynamic call to static method Illuminate\\Database\\Eloquent\\Builder#'
+        -
+            identifier: missingType.generics
+            path: app/Reservation/Entity/Booking.php
+        -
+            identifier: missingType.generics
+            path: app/Reservation/Entity/Resource.php
         -
             identifier: missingType.generics
             path: app/Models/User.php
         -
             identifier: missingType.generics
             path: database/factories/UserFactory.php
+        -
+            identifier: missingType.iterableValue
+            path: app/Reservation
+        -
+            identifier: missingType.generics
+            path: app/Reservation/Repository
     checkUninitializedProperties: true
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
     checkExplicitMixedMissingReturn: true

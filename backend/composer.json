@@ -53,6 +53,10 @@
             "@php artisan config:clear --ansi",
             "@php artisan test"
         ],
+        "test:e2e": [
+            "@php artisan config:clear --ansi",
+            "@php artisan test --testsuite=E2E"
+        ],
         "cs": "phpcs",
         "csfix": "phpcbf",
         "phpstan": "phpstan analyse --memory-limit=1G",
